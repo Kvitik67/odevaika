@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Одевайка — погода и что надеть</title>
+  <meta name="description" content="Простой сервис прогноза погоды и подсказок, что надеть.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== ШАПКА САЙТА ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="Одевайка — в начало страницы">
+        <span class="brand-logo" aria-hidden="true">☀️</span>
+        <span class="brand-text">
+          <span class="brand-name">Одевайка</span>
+          <span class="brand-note">погода и что надеть</span>
+        </span>
+      </a>
+
+      <div class="header-weather" aria-live="polite">
+        <span id="headerCity">Казань, Татарстан</span>
+        <span class="header-temp" id="headerTemp">…</span>
+      </div>
+
+      <form class="search-form" id="searchForm" role="search">
+        <label class="sr-only" for="cityInput">Название города</label>
+        <input type="search" id="cityInput" placeholder="Город, например Москва" autocomplete="off" maxlength="60">
+        <button type="submit" class="search-btn" id="searchBtn">Найти</button>
+      </form>
+    </div>
+  </header>
+
+  <!-- ===== ВКЛАДКИ-ССЫЛКИ ===== -->
+  <div class="tabs-wrap">
+    <nav class="tabs" aria-label="Разделы страницы">
+      <a class="tab" href="#today" data-tab="today">Сегодня</a>
+      <a class="tab active" href="#forecast" data-tab="forecast">На 7 дней</a>
+      <a class="tab" href="#clothes" data-tab="clothes">Одежда</a>
+    </nav>
+  </div>
+
+  <!-- ===== ОСНОВНАЯ ЧАСТЬ ===== -->
+  <main class="layout">
+
+    <div class="tip-strip">
+      💡 <b>Подсказка:</b> нажмите на любой день в прогнозе — в карточке «Что надеть?»
+      появится список вещей для этого дня.
+    </div>
+
+    <!-- Левая колонка: прогноз -->
+    <section class="forecast-column" id="forecast" aria-labelledby="forecastTitle">
+      <div class="forecast-head">
+        <div>
+          <h1 class="forecast-title" id="forecastTitle">Прогноз погоды на 7 дней</h1>
+          <p class="range-dates" id="rangeLabel">загружаю даты…</p>
+          <p class="status-line" id="statusLine" role="status">Загружаю прогноз…</p>
+        </div>
+        <button type="button" class="refresh-btn" id="refreshBtn">🔄 Обновить</button>
+      </div>
+
+      <div class="forecast-list" id="forecastList">
+        <!-- Карточки дней рисует script.js -->
+      </div>
+    </section>
+
+    <!-- Правая колонка: что надеть -->
+    <aside class="side-column" aria-label="Что надеть">
+      <section class="side-card clothes-card" id="clothes" aria-labelledby="clothesTitle">
+        <div class="side-head">
+          <h2 id="clothesTitle">👕 Что надеть?</h2>
+          <span class="date-chip" id="clothesDate">сегодня</span>
+        </div>
+
+        <p class="clothes-weather" id="clothesWeather">Смотрю прогноз…</p>
+
+        <ul class="clothes-list" id="clothesList"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>☀️ «Одевайка» — прогноз погоды и что надеть</span>
+      <span>HTML • CSS • JavaScript</span>
+    </div>
+  </footer>
+
+</body>
+</html>
